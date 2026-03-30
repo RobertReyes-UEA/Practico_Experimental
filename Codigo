@@ -1,0 +1,86 @@
+# ================================
+# IMPORTACIÓN DE LIBRERÍAS
+# ================================
+import spidev              # SPI
+import time
+import serial              # UART
+import smbus               # I2C
+import RPi.GPIO as GPIO
+
+# ================================
+# CONFIGURACIÓN SPI (MCP3008)
+# ================================
+spi = spidev.SpiDev()
+spi.open(0, 0)  # Bus 0, CE0
+spi.max_speed_hz = 1350000
+
+def leer_adc(canal):
+    adc = spi.xfer2([1, (8 + canal) << 4, 0])
+    dato = ((adc[1] & 3) << 8) + adc[2]
+    return dato
+
+# ================================
+# CONFIGURACIÓN I2C (LCD)
+# ================================
+bus = smbus.SMBus(1)
+direccion_lcd = 0x27  # Cambiar si es necesario
+
+def escribir_lcd(mensaje):
+    try:
+        for c in mensaje:
+            bus.write_byte(direccion_lcd, ord(c))
+    except:
+        pass
+
+# ================================
+# CONFIGURACIÓN UART
+# ================================
+ser = serial.Serial(
+    port='/dev/serial0',
+    baudrate=9600,
+    timeout=1
+)
+
+# ================================
+# CONTROL DE FLUJO
+# ================================
+activo = True
+
+print("Sistema iniciado...")
+
+try:
+    while True:
+        # Lectura SPI
+        valor = leer_adc(0)
+
+        # Mostrar en consola
+        print("Valor ADC:", valor)
+
+        # Mostrar en LCD (I2C)
+        escribir_lcd("Valor: " + str(valor))
+
+        # Enviar por UART
+        if activo:
+            mensaje = f"Sensor: {valor}\n"
+            ser.write(mensaje.encode())
+
+        # Recepción de comandos UART
+        if ser.in_waiting > 0:
+            comando = ser.read().decode().strip()
+
+            if comando == 'A':
+                activo = False
+                print("Sistema en pausa")
+
+            elif comando == 'B':
+                activo = True
+                print("Sistema reanudado")
+
+        time.sleep(1)
+
+except KeyboardInterrupt:
+    print("Finalizando...")
+
+finally:
+    spi.close()
+    ser.close()
