@@ -1,0 +1,35 @@
+INFORME TÉCNICO – INTEGRACIÓN DE PROTOCOLOS SPI, I2C Y UART
+Resumen
+
+En la presente práctica se desarrolló un sistema embebido basado en Raspberry Pi capaz de integrar simultáneamente los protocolos de comunicación SPI, I2C y UART. El sistema permite adquirir datos analógicos, visualizarlos en una pantalla y transmitirlos a un dispositivo externo, demostrando la interoperabilidad de múltiples buses.
+
+I. Introducción
+
+Los sistemas embebidos modernos requieren el uso de múltiples protocolos de comunicación para interactuar con sensores y dispositivos externos. En este trabajo se implementó un sistema utilizando Raspberry Pi, aprovechando sus interfaces SPI, I2C y UART para desarrollar una solución completa de adquisición y transmisión de datos.
+
+II. Metodología
+
+El desarrollo se realizó en tres fases:
+
+Fase 1 (SPI):
+Se utilizó el conversor MCP3008 para adquirir datos analógicos desde un potenciómetro.
+Fase 2 (I2C):
+Se implementó una pantalla LCD para mostrar los datos en tiempo real.
+Fase 3 (UART):
+Se transmitieron los datos mediante comunicación serial y se implementó control mediante comandos.
+III. Resultados
+
+El sistema logró:
+
+Lectura correcta de datos analógicos.
+Visualización en pantalla LCD.
+Envío de datos vía UART.
+Control remoto del sistema.
+IV. Discusión
+
+El protocolo SPI ofreció mayor velocidad, I2C redujo el cableado y UART permitió comunicación sencilla con dispositivos externos. La mayor dificultad fue la configuración inicial de interfaces.
+
+V. Conclusiones
+La integración de protocolos es viable y eficiente.
+SPI es ideal para sensores, I2C para periféricos y UART para comunicación externa.
+La Raspberry Pi es una plataforma versátil para sistemas embebido
